@@ -1,0 +1,71 @@
+
+newweapon     "Lashing Root"                                                    #   6
+trgrank              1 # Target: front enemy (any enemy in range, preferring front-most).
+range                5
+init                 3
+dmgtype              2 # Blunt.
+dmg                  0 # Base damage (added to dmg value where this weapon is used).
+aoe               1 # Area: single target.
+mundane                # Non-magic. Ethereal units have a 75% chance to be unaffected.
+sound                1 # spear.smp (Spear)
+sweep
+
+newmonster "Giant Root"
+spr1 "Sprites/Giantroot1.tga"
+spr2 "Sprites/Giantroot1.tga"
+armor                          2 # Armor.
+hp                            60 # Hit Points.
+str                            9 # Strength.
+mor                           99 # Morale.
+mr                             1 # Magic Resistance.
+rank                           1 # Front rank.
+meleeweapon    	 20 "Lashing Root" # blunt dmg
+huge
+stationary                       # Cannot move on world map.
+immobile
+poisonres                    100 # Poison immunity.
+sleepres                         # Sleep immunity.
+pierceres                        # Pierce resistance (half damage).
+bluntres 
+nozoc                            # No Zone of Control.
+fireres -50
+tunnelmove                     3 # Combat Burrowing: Tunnels to anywhere on the battlefield, displacing and doing d3 damage to smaller units where it emerges.
+
+newweapon "Summon Giant Root"
+trgrank              9 # Target: any enemy in range.
+range                20
+init                 4
+dmgtype             18 # Summon (the monster specified in the weapon's name, after "Summon ").
+dmg                  0 # Base damage (added to dmg value where this weapon is used).
+aoe                  1 # Area: 1 targets 
+an                     # Armor negating.
+flymode              2 # Standard particle effect, one for each strike or square hit.
+scatter 
+look               27
+
+newmonster "Spell of Growth"
+spr1 "Sprites/Spellofgrowth.tga" 
+hp 1 
+armor 0
+str 1
+mor 1
+mr 1
+prebatweapon 1 "Summon Giant Root"
+prebatweapon 0 "Dissipate"
+dmgonterr -1
+noheal
+size1x1
+drawsize -50
+descr "An incantation of growth, sent by a Garden Master."
+
+newritual "Summon Giant Roots"
+ritpow                 9 # Hoburg Weed
+level                  3
+free
+cost              6   100 # 100 Weed
+chooseloc              1 # Player chooses the target location.
+ritmaxrange 3
+farsummon     # The ritual will summon the monsters specified in a random string.
+nomonreq
+addstring "2d3+1*Spell of Growth"
+addstring "(-)Spell of Growth"
